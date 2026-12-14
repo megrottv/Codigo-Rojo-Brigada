@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Código Rojo · Brigada de Enfermería</title>
+  <meta name="description" content="Juego interactivo de enfermería sobre riesgo eléctrico, incendios y evacuación hospitalaria.">
+  <meta name="theme-color" content="#0b1d4d">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta property="og:title" content="Código Rojo · Brigada de Enfermería">
+  <meta property="og:description" content="¿Sabés qué hacer si suena la alarma en un hospital? 6 misiones, ranking y certificado.">
+  <meta property="og:image" content="assets/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="Volver al inicio">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span><strong>CÓDIGO ROJO</strong><small>Brigada de Enfermería</small></span>
+    </button>
+    <div class="top-actions">
+      <span class="xp" id="xpTotal" title="Puntos totales">0 XP</span>
+      <button class="icon-btn" id="installBtn" hidden aria-label="Instalar la app" title="Instalar la app">⬇️</button>
+      <button class="icon-btn" id="soundBtn" aria-label="Activar o desactivar sonido">🔊</button>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer class="foot">
+    Contenido basado en: Ley 19.587/72 · Dto. 351/79 Anexo III · “Evacuación de Hospitales. Principios Básicos” (Dr. F. Vítolo) · Plan de Emergencia y Evacuación, Hospital Italiano (Norma 34/07).
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
