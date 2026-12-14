@@ -175,7 +175,7 @@ const RANKS = [
 
 /* ---------- Estado ---------- */
 /* URL del ranking en línea. Vacío = ranking solo en este dispositivo. */
-const API_BASE = '';
+const API_BASE = 'https://codigo-rojo-ranking.vercel.app';
 const STORE_KEY = 'codigo-rojo-v2';
 let db = load();
 function load(){

@@ -17,7 +17,7 @@ Plan de Emergencia y Evacuación del Hospital Italiano (Norma 34/07).
 3. En 1–2 minutos queda en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
 
 ## Ranking en línea
-`ranking-api/` es una función de Vercel con Vercel Blob. Cuando esté publicada, poné su URL en `API_BASE`
+`ranking-api/` es una función de Vercel con Vercel Blob, publicada en https://codigo-rojo-ranking.vercel.app/api/scores (constante `API_BASE`
 al principio de `game.js` y el Top 10 pasa a ser global. Si `API_BASE` queda vacío, el ranking es por dispositivo.
 
 ## App instalable
