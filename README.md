@@ -25,3 +25,8 @@ Incluye `manifest.json` y `sw.js`: desde el celular se puede "Agregar a pantalla
 
 ## Editar preguntas
 Todo el contenido está en `game.js`, en la constante `MISSIONS`. Cada desafío es `quiz`, `order` o `route`.
+
+## Información legal
+- [Aviso legal](legal/AVISO-LEGAL.md) · [Privacidad](legal/PRIVACIDAD.md) · [Términos](legal/TERMINOS.md) · [Créditos y fuentes](legal/CREDITOS.md) · [Licencias](legal/LICENCIAS.md) · [Guía docente](legal/GUIA-DOCENTES.md) · [Versión](legal/REVISION.md)
+- Código: MIT ([LICENSE](LICENSE)). Contenido: CC BY-NC-SA 4.0. © 2026 Facundo Alvarez.
+- Dentro del juego: `legal.html`.

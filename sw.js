@@ -1,5 +1,5 @@
-const CACHE = 'codigo-rojo-v5';
-const FILES = ['./', 'index.html', 'style.css', 'game.js', 'manifest.json', 'assets/logo.svg', 'assets/icon-192.png', 'assets/icon-512.png'];
+const CACHE = 'codigo-rojo-v6';
+const FILES = ['./', 'index.html', 'style.css', 'game.js', 'manifest.json', 'assets/logo.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'legal.html', 'assets/fonts/sora-latin-700-normal.woff2', 'assets/fonts/sora-latin-800-normal.woff2', 'assets/fonts/inter-latin-400-normal.woff2', 'assets/fonts/inter-latin-600-normal.woff2', 'assets/fonts/inter-latin-700-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {

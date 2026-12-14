@@ -921,6 +921,7 @@ function showIntro(){
         <input id="nameIn" maxlength="28" placeholder="Tu nombre de brigadista" value="" aria-label="Tu nombre">
         <button class="btn" id="startBtn">Comenzar ➜</button>
       </div>
+      <p class="nick-hint">🔒 Usá un apodo, no tu nombre real: aparece en el ranking público. <a href="legal.html#privacidad">Privacidad</a></p>
       <div class="how">
         <div><b>❤️ 3 vidas</b>Cada error resta una vida por misión.</div>
         <div><b>⏱️ Contra reloj</b>Responder rápido suma puntos extra.</div>

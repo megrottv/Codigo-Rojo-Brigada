@@ -1,3 +1,10 @@
+@font-face{font-family:'Sora';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/sora-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/sora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/sora-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-latin-700-normal.woff2) format('woff2')}
 :root{
   --navy:#0b1d4d; --navy2:#13296b; --ink:#0f172a; --muted:#64748b;
   --bg:#eef2f8; --card:#ffffff; --line:#dbe3ef;
@@ -219,3 +226,7 @@ main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:18px 16px 40px}
   .cert{box-shadow:none}
 }
 .opt .oi{flex:0 0 30px;height:30px;display:grid;place-items:center}.opt .oi svg{width:28px;height:28px}
+
+.legal-links{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:8px}
+.legal-links a{color:var(--navy);font-weight:600}
+.nick-hint{font-size:12px;color:var(--muted);margin:8px 2px 0}
