@@ -218,3 +218,4 @@ main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:18px 16px 40px}
   body{background:#fff}
   .cert{box-shadow:none}
 }
+.opt .oi{flex:0 0 30px;height:30px;display:grid;place-items:center}.opt .oi svg{width:28px;height:28px}

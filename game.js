@@ -82,88 +82,698 @@ const SVG = {
 
 /* ---------- Contenido ---------- */
 const MISSIONS = [
- { id:'m1', title:'Chispa', sub:'Riesgo eléctrico e incendio', icon:'bolt', color:'#fef3c7',
-   intro:'Turno noche en la guardia. Antes de cualquier evacuación, una buena brigadista reconoce los riesgos.',
-   key:['Riesgo eléctrico: contacto directo, indirecto o arco eléctrico.','Para que haya fuego: combustible + comburente (oxígeno) + calor; la reacción en cadena lo mantiene.','El orden y la limpieza también previenen incendios.'],
-   rounds:[
-    {type:'quiz', img:'plug', q:'¿Qué es el riesgo eléctrico?', opts:['El riesgo originado por el contacto, directo o indirecto, con la corriente eléctrica','Solo el riesgo de que se corte la luz del hospital','Un riesgo que solo afecta a los equipos médicos','El riesgo de que llueva sobre una instalación'], a:0, exp:'Puede causar daños personales, materiales e interrumpir procesos. La gravedad depende de la intensidad y del tiempo de exposición.'},
-    {type:'quiz', case:{icon:'person', name:'Caso: monitor de la sala 4', text:'Al reconectar un monitor, un enfermero toca con la mano un cable pelado, sin aislación.'}, q:'¿Qué tipo de accidente eléctrico es?', opts:['Contacto directo','Contacto indirecto','Arco eléctrico'], a:0, exp:'Contacto directo: la persona toca elementos conductores desnudos o no aislados.'},
-    {type:'quiz', case:{icon:'bed', name:'Caso: cama eléctrica', text:'Se derramó suero sobre una cama eléctrica sin conexión a tierra. Al tocar la carcasa metálica, una auxiliar siente la descarga.'}, q:'¿Qué tipo de accidente es?', opts:['Arco eléctrico','Contacto indirecto','Contacto directo'], a:1, exp:'Contacto indirecto: aparatos que no están bien aislados por golpes, infiltración de líquidos o falta de puesta a tierra.'},
-    {type:'quiz', q:'En el tablero del piso salta una chispa por el aire entre dos bornes. ¿Cómo se llama?', opts:['Tetanización','Contacto indirecto','Arco eléctrico','Cortocircuito a tierra'], a:2, exp:'El arco eléctrico es un salto o descarga a través del aire por diferencia de potencial entre dos electrodos.'},
-    {type:'quiz', q:'¿Qué puede provocar un contacto eléctrico directo en el cuerpo?', opts:['Solo una pequeña quemadura en la piel','Fibrilación ventricular, paro respiratorio y tetanización muscular','Únicamente un mareo pasajero','Nada, si la persona está calzada'], a:1, exp:'Puede producir fibrilación ventricular/paro cardíaco, asfixia/paro respiratorio y tetanización (contracción incontrolada de los músculos).'},
-    {type:'quiz', img:'fireTriangle', q:'Para que se origine un incendio deben estar presentes 3 elementos. ¿Cuáles?', opts:['Combustible, comburente (oxígeno) y fuente de calor','Agua, aire y electricidad','Humo, calor y papel','Gas, luz y metal'], a:0, exp:'Es el triángulo del fuego. Si se quita uno de los tres, el fuego no puede iniciarse.'},
-    {type:'quiz', q:'¿Qué cuarto elemento es necesario para mantener o propagar el fuego?', opts:['La humedad','La reacción en cadena','El viento','La presión atmosférica'], a:1, exp:'Con la reacción en cadena el triángulo pasa a ser un tetraedro del fuego.'},
-    {type:'quiz', q:'¿Cuál de estas es una causa frecuente de incendio en una institución?', opts:['Tener las luces de emergencia encendidas','La falta de orden y limpieza','Usar el pasamanos','Señalizar las salidas'], a:1, exp:'Otras causas: instalaciones eléctricas inadecuadas, cigarrillos, líquidos inflamables mal guardados, chispas de trabajos mecánicos y superficies calientes.'},
-   ]},
- { id:'m2', title:'Alerta', sub:'Tipos de evacuación y decisión', icon:'siren', color:'#ffe4e6',
-   intro:'Suena la alarma. ¿Hay que evacuar? ¿Todo el hospital o un sector? Aprendé a clasificar la situación.',
-   key:['La evacuación es el último recurso: se usa cuando ya no es posible refugiarse o defenderse en el lugar.','Debe ser rápida, ordenada, segura y planificada.','Por amplitud: total o parcial. Por previsibilidad: prevista o imprevista. Por desplazamiento: horizontal o vertical.'],
-   rounds:[
-    {type:'quiz', img:'alarm', q:'¿Qué es evacuar?', opts:['Salir corriendo apenas suena una alarma','Desocupar un lugar de forma ordenada y planificada por razones de seguridad','Esconderse en el baño hasta que llegue ayuda','Llamar a los bomberos y esperar en la sala'], a:1, exp:'En un hospital incluye pacientes, familiares, visitantes y personal, que van hacia áreas seguras definidas antes.'},
-    {type:'quiz', q:'Una evacuación hospitalaria debe ser…', opts:['Rápida, ordenada, segura y planificada','Lenta, para no asustar a nadie','Improvisada según cómo venga','Decidida por el primer paciente que la pida'], a:0, exp:'Las acciones deben estar definidas de antemano y a cargo de personal responsable de las brigadas.'},
-    {type:'quiz', q:'Hay humo solo en el servicio de Pediatría del 2.º piso y se desaloja ese servicio. ¿Qué evacuación es, por su amplitud?', opts:['Total','Parcial','Vertical','Prevista'], a:1, exp:'Parcial: se desaloja una sección o servicio. Son mucho más frecuentes que las totales.'},
-    {type:'quiz', q:'Defensa Civil avisa que mañana el río desbordará y podría inundar la planta baja. ¿Qué tipo de evacuación es, por su previsibilidad?', opts:['Imprevista','Horizontal','Prevista','Parcial'], a:2, exp:'Prevista: se conoce con cierto margen el momento del impacto (huracanes, algunas inundaciones).'},
-    {type:'quiz', q:'Un terremoto sacude el edificio sin aviso. ¿Qué evacuación es?', opts:['Prevista','Imprevista','Horizontal','Programada'], a:1, exp:'Imprevista: el impacto se presenta de forma súbita.'},
-    {type:'quiz', q:'Se trasladan pacientes del ala A al ala B del mismo piso, lejos del humo. ¿Qué evacuación es, por el desplazamiento?', opts:['Vertical','Total','Horizontal','Imprevista'], a:2, exp:'Horizontal: desplazamiento dentro del mismo piso. Vertical: entre pisos, edificios o hacia el exterior.'},
-    {type:'order', q:'Ocurre un evento sin aviso previo y la amenaza es inminente. Ordená los pasos según el árbol de decisión.', items:['Evaluar la situación','Ordenar la evacuación inmediata','Determinar la secuencia','Ejecutar la evacuación'], exp:'Con aviso previo, en cambio, se decide si evacuar antes del evento o refugiarse en el lugar y reevaluar.'},
-    {type:'quiz', q:'¿Cuándo se considera la evacuación de un hospital?', opts:['Ante cualquier corte de luz','Como último recurso, cuando ya no es posible refugiarse o defenderse en el lugar','Solo cuando lo pide la familia','Una vez por semana, por rutina'], a:1, exp:'Trasladar pacientes tiene riesgos, sobre todo si tienen soporte vital; por eso se evacúa cuando el lugar ya no es seguro.'},
-   ]},
- { id:'m3', title:'Columna', sub:'Cómo actuar durante la evacuación', icon:'column', color:'#dbeafe',
-   intro:'La orden de evacuar llegó. Ahora importa cómo se mueve todo el equipo.',
-   key:['Mantener la calma: no correr, no gritar, no empujar.','Nunca usar ascensores ni montacargas.','No volver a la zona evacuada bajo ningún concepto.','Por escaleras: en fila india, por la derecha y tomándose del pasamanos.'],
-   rounds:[
-    {type:'order', q:'Suena la alarma en tu sector. Ordená lo que hay que hacer.', items:['Mantener la calma','Despejar los pasillos (sillas bajo los escritorios, cerrar cajones)','Formar una columna con la cabeza hacia la salida','Esperar la orden del brigadista','Bajar por la escalera en fila india, por la derecha','Llegar al punto de reunión y no regresar'], exp:'Si es posible, también conviene cerrar ventanas y puertas de los lugares que se abandonan.'},
-    {type:'quiz', q:'Estás en el 4.º piso y hay un incendio. Tu compañero propone bajar en ascensor “porque es más rápido”. ¿Qué hacés?', opts:['Usamos el ascensor, total es un solo piso','Usamos el montacargas','No: se usan las escaleras de emergencia, nunca ascensores ni montacargas','Esperamos el ascensor y vemos'], a:2, exp:'En un incendio el ascensor puede detenerse y dejar a las personas atrapadas.'},
-    {type:'quiz', q:'Ya saliste y recordás que dejaste el celular en el office. ¿Qué hacés?', opts:['Vuelvo rápido a buscarlo','Le pido a otro que vaya','No regreso bajo ningún concepto','Vuelvo si veo poco humo'], a:2, exp:'No hay que demorarse en recoger objetos personales ni volver a la zona evacuada: quizás no haya una segunda oportunidad.'},
-    {type:'quiz', q:'Durante la evacuación, ¿de quién acatás las órdenes?', opts:['Únicamente del Guía de Sector','De cualquier paciente','Del primero que grite','De nadie: cada uno sale como puede'], a:0, exp:'El Guía de Sector regula la velocidad de la columna para que no se formen atascamientos.'},
-    {type:'quiz', q:'Un compañero tiene auriculares y no escuchó la alarma. ¿Qué hacés?', opts:['Nada, ya se va a dar cuenta','Le aviso y seguimos juntos con la columna','Le grito desde la escalera','Lo dejo, no hay tiempo'], a:1, exp:'Si algún compañero no recibió la alarma, hay que avisarle sin demorarse.'},
-    {type:'quiz', img:'stairs', q:'¿Cómo se usa la escalera durante una evacuación?', opts:['Corriendo, de a dos escalones','En fila india, sin correr, por la mano derecha y tomándose del pasamanos','Por el medio, empujando para avanzar','Sentados, deslizándose'], a:1, exp:'Así se evitan caídas y se deja lugar a brigadistas y bomberos.'},
-    {type:'quiz', q:'En los simulacros, ¿qué es más importante?', opts:['Ser los más rápidos','Priorizar el orden por sobre la velocidad','Terminar antes que otros hospitales','Hacerlo sin avisar al personal'], a:1, exp:'Es la “regla de oro” del entrenamiento: una evacuación desordenada genera nuevos accidentes.'},
-   ]},
- { id:'m4', title:'Pacientes', sub:'Movilización y traslado', icon:'stretcher', color:'#ccfbf1',
-   intro:'Cada paciente necesita un método distinto. Elegí bien cómo movilizarlo.',
-   key:['Camas y camillas: solo para pacientes en decúbito supino o con soporte vital (pueden hacer falta hasta 6 personas).','Técnicas por levantamiento: más rápidas y fáciles. Por arrastre: más lentas y requieren más entrenamiento.','“Ambulatorio” no significa que salga solo: en escaleras puede necesitar ayuda.'],
-   rounds:[
-    {type:'quiz', case:{icon:'bed', name:'Cama 12 · UTI', text:'Paciente con asistencia respiratoria mecánica, conectado a varios equipos.', chip:'Soporte vital'}, q:'¿Cómo lo movilizás?', opts:[{t:'Caminando con ayuda',i:'walker'},{t:'En cama o camilla, con varias personas',i:'bed'},{t:'Arrastre con manta',i:'blanket'},{t:'En silla de ruedas',i:'wheel'}], a:1, exp:'Camas y camillas se reservan para pacientes en decúbito supino o con soporte vital. Pueden hacer falta hasta 6 personas.'},
-    {type:'quiz', case:{icon:'walker', name:'Cama 5 · 5.º piso', text:'Señora de 82 años, ambulatoria, usa andador. Los ascensores están fuera de servicio.', chip:'Evacuación vertical'}, q:'¿Qué hacés?', opts:[{t:'Le indico la escalera y que baje sola',i:'walker'},{t:'La acompaño por la escalera con asistencia',i:'stairsHelp'},{t:'Espero a que vuelva el ascensor',i:'person'}], a:1, exp:'Que un paciente sea ambulatorio no significa que pueda salir sin ayuda, sobre todo si debe bajar varios pisos por escalera.'},
-    {type:'quiz', case:{icon:'blanket', name:'Pasillo de Clínica Médica', text:'Paciente inconsciente en el piso del pasillo. Hay humo y no hay camillas libres. Hay que moverlo por el mismo piso.', chip:'Horizontal'}, q:'¿Qué técnica usás?', opts:[{t:'Arrastre con manta o sábana',i:'blanket'},{t:'Lo cargo a hombros y corro',i:'person'},{t:'Lo dejo y busco una camilla en otro piso',i:'bed'}], a:0, exp:'El arrastre con manta o sábana es útil en desplazamientos horizontales.'},
-    {type:'quiz', case:{icon:'hands', name:'Guardia', text:'Adolescente liviano con un esguince de tobillo. Hay dos rescatadores disponibles.'}, q:'¿Qué técnica conviene?', opts:[{t:'Mano a mano, formando una silla',i:'hands'},{t:'Arrastre por las axilas',i:'blanket'},{t:'Cama con 6 personas',i:'bed'}], a:0, exp:'Es una técnica por levantamiento: rápida, sin excesivo esfuerzo y fácil de aplicar.'},
-    {type:'quiz', q:'¿Qué técnicas son las más rápidas, requieren menos esfuerzo y son fáciles de aplicar?', opts:['Las técnicas por arrastre','Las técnicas por levantamiento','Las de cama con ruedas','Ninguna: todas son iguales'], a:1, exp:'Las de arrastre son más lentas y requieren más esfuerzo y entrenamiento.'},
-    {type:'quiz', q:'¿Dónde conviene guardar los equipos especiales para bajar pacientes por escaleras?', opts:['En un depósito central, bajo llave','En las áreas que más posibilidades tienen de usarlos','En la dirección del hospital','En la casa del jefe de mantenimiento'], a:1, exp:'En una emergencia casi no hay tiempo para ir a buscar equipamiento a otros lugares.'},
-    {type:'quiz', q:'Para evitar lesiones al personal, ¿dónde conviene ubicar de antemano a los pacientes que necesitan camilla?', opts:['En el último piso, lejos del ruido','Cerca de los puntos de acceso a los transportes de evacuación','En cualquier sala libre','Junto a los ascensores'], a:1, exp:'Así el traslado hasta la ambulancia, el micro o el helicóptero es más corto y seguro.'},
-   ]},
- { id:'m5', title:'Ruta', sub:'Rutas de evacuación y zona segura', icon:'route', color:'#dcfce7',
-   intro:'Hay fuego en el pasillo principal. Encontrá la ruta alterna hasta la escalera segura.',
-   key:['Ruta principal: la más ancha, corta y menos vulnerable; se usa primero.','Ruta alterna: se usa si la principal está bloqueada o es insegura.','Zona de seguridad: áreas amplias y seguras elegidas con anterioridad.'],
-   rounds:[
-    {type:'quiz', q:'¿Qué es una ruta de evacuación?', opts:['Cualquier pasillo que esté cerca','Corredores, puertas, escaleras y áreas identificadas antes como seguras para escapar del riesgo','El camino que elige cada persona en el momento','El ascensor principal'], a:1, exp:'Pueden ser principales o alternas.'},
-    {type:'route', q:'Llevá a la enfermera (🔴) desde la sala hasta una salida segura. Tocá las casillas celestes o usá las flechas.', exp:'La ruta principal estaba bloqueada por el fuego: usaste la ruta alterna. Nunca el ascensor.',
-      map:[
-        '###########',
-        '#S....#FFX#',
-        '####.A#.###',
-        '#....#....#',
-        '#.##...##.#',
-        '#.#..#..#E#',
-        '###########']},
-    {type:'quiz', q:'¿Cuándo se usa una ruta alterna?', opts:['Siempre, por las dudas','Cuando la ruta principal está bloqueada o es insegura','Solo si lo pide un paciente','Nunca: solo existe la principal'], a:1, exp:'Las rutas alternas son las que aparecen como más adecuadas y seguras cuando las principales no se pueden usar.'},
-    {type:'quiz', q:'¿Qué es la zona de seguridad?', opts:['El estacionamiento de ambulancias, siempre','Áreas amplias y seguras elegidas con anterioridad para recibir a quienes evacuaron','El lugar que cada uno elige al salir','La terraza del hospital'], a:1, exp:'Se definen antes de la emergencia: en el mismo piso, pisos adyacentes o el exterior.'},
-    {type:'quiz', q:'¿Cuál es una medida de protección activa?', opts:['Dejar cajas en el pasillo para usarlas después','Mantener las zonas de paso y salidas libres de obstáculos','Trabar las puertas de emergencia','Usar los pasillos como depósito'], a:1, exp:'No hay que obstruir pasillos, escaleras, puertas ni salidas de emergencia.'},
-   ]},
- { id:'m6', title:'Mando', sub:'Roles, rastreo y comunicación', icon:'badge', color:'#e0e7ff',
-   intro:'Toda evacuación tiene una cadena de mando. Conocé quién es quién y cómo no perder a ningún paciente.',
-   key:['Coordinador General de la Emergencia: brazalete rojo. Guía de Sector: chaleco naranja.','Rastreo del paciente: salida de la unidad → zona de reunión → destino.','La historia clínica acompaña al paciente.','Las líneas fijas colapsan: radios, SMS y redes son más resistentes.'],
-   rounds:[
-    {type:'quiz', q:'¿Cómo se identifica al Coordinador General de la Emergencia?', opts:['Con chaleco naranja','Con brazalete rojo','Con casco blanco','Con guardapolvo verde'], a:1, exp:'Toma las decisiones una vez detectada la emergencia y decide la evacuación parcial o total junto a la Jefatura Médica.'},
-    {type:'quiz', q:'¿Y al Guía de Sector?', opts:['Con chaleco naranja','Con brazalete rojo','Con gorra azul','No usa identificación'], a:0, exp:'Conduce al personal, visitas y pacientes ambulatorios hasta el punto de reunión.'},
-    {type:'quiz', q:'Antes de dejar el sector, ¿qué revisa el Guía de Sector?', opts:['Solo la sala de enfermería','Baños, salas, oficinas y office, para asegurar que no quede nadie','Nada: sale primero para abrir la puerta','Solo las ventanas'], a:1, exp:'También regula la velocidad de la columna para evitar atascamientos en pasillos y escaleras.'},
-    {type:'quiz', q:'¿Quién decide los cortes de gas y electricidad?', opts:['Cualquier enfermero','El Coordinador de la Brigada, junto al personal de mantenimiento','Los familiares','El paciente más cercano al tablero'], a:1, exp:'Los cortes de suministro se hacen según el plan, para no generar nuevos riesgos.'},
-    {type:'order', q:'Ordená los puntos de rastreo del paciente evacuado.', items:['Salida de la unidad (registro inicial)','Llegada y salida de la zona de reunión','Llegada confirmada a la institución receptora'], exp:'Hay que saber en todo momento dónde está cada paciente.'},
-    {type:'quiz', q:'¿Qué pasa con la historia clínica cuando se evacúa a un paciente?', opts:['Se queda en el hospital, bajo llave','Debe acompañar al paciente; si no hay copia, se envía el original','Se tira para no perder tiempo','La lleva la familia a su casa'], a:1, exp:'Evacuar sin historia clínica obliga al centro receptor a reconstruir los antecedentes desde cero.'},
-    {type:'quiz', q:'Las etiquetas de colores para identificar a pacientes críticos se pegan…', opts:['En la historia clínica','En los pacientes','En la puerta de la habitación','En la camilla vacía'], a:1, exp:'Se pegan en el paciente, no en la historia clínica, para que la identificación viaje con él.'},
-    {type:'quiz', img:'radio', q:'Las líneas de teléfono fijo colapsan durante el desastre. ¿Qué es más resistente?', opts:['Esperar a que vuelva la línea','Radios, SMS y redes sociales','Mandar una carta','Gritar por la ventana'], a:1, exp:'Los mensajes de texto y las redes suelen funcionar cuando las llamadas de voz no. Conviene entrenar al personal para usarlos.'},
-    {type:'quiz', q:'Según la Ley 1346/04 de CABA, ¿cada cuánto deben hacerse simulacros?', opts:['Una vez cada 5 años','Al menos dos veces al año','Solo cuando hay un incendio','Nunca, son opcionales'], a:1, exp:'La norma también exige un registro actualizado de las personas con discapacidad o imposibilitadas.'},
-   ]},
+ {
+  "id": "m1",
+  "title": "Chispa",
+  "sub": "Riesgo eléctrico e incendio",
+  "icon": "bolt",
+  "color": "#fef3c7",
+  "intro": "Turno noche en la guardia. Antes de cualquier evacuación, una buena brigadista reconoce los riesgos.",
+  "key": [
+   "Riesgo eléctrico: contacto directo, indirecto o arco eléctrico.",
+   "Para que haya fuego: combustible + comburente (oxígeno) + calor; la reacción en cadena lo mantiene.",
+   "El orden y la limpieza también previenen incendios."
+  ],
+  "rounds": [
+   {
+    "type": "quiz",
+    "img": "plug",
+    "q": "¿Qué es el riesgo eléctrico?",
+    "opts": [
+     "El riesgo originado por el contacto, directo o indirecto, con la corriente eléctrica",
+     "Solo el riesgo de que se corte la luz del hospital",
+     "Un riesgo que solo afecta a los equipos médicos",
+     "El riesgo de que llueva sobre una instalación"
+    ],
+    "a": 0,
+    "exp": "Puede causar daños personales, materiales e interrumpir procesos. La gravedad depende de la intensidad y del tiempo de exposición."
+   },
+   {
+    "type": "quiz",
+    "case": {
+     "icon": "person",
+     "name": "Caso: monitor de la sala 4",
+     "text": "Al reconectar un monitor, un enfermero toca con la mano un cable pelado, sin aislación."
+    },
+    "q": "¿Qué tipo de accidente eléctrico es?",
+    "opts": [
+     "Contacto indirecto",
+     "Arco eléctrico",
+     "Contacto directo"
+    ],
+    "a": 2,
+    "exp": "Contacto directo: la persona toca elementos conductores desnudos o no aislados."
+   },
+   {
+    "type": "quiz",
+    "case": {
+     "icon": "bed",
+     "name": "Caso: cama eléctrica",
+     "text": "Se derramó suero sobre una cama eléctrica sin conexión a tierra. Al tocar la carcasa metálica, una auxiliar siente la descarga."
+    },
+    "q": "¿Qué tipo de accidente es?",
+    "opts": [
+     "Arco eléctrico",
+     "Contacto indirecto",
+     "Contacto directo"
+    ],
+    "a": 1,
+    "exp": "Contacto indirecto: aparatos que no están bien aislados por golpes, infiltración de líquidos o falta de puesta a tierra."
+   },
+   {
+    "type": "quiz",
+    "q": "En el tablero del piso salta una chispa por el aire entre dos bornes. ¿Cómo se llama?",
+    "opts": [
+     "Tetanización",
+     "Contacto indirecto",
+     "Cortocircuito a tierra",
+     "Arco eléctrico"
+    ],
+    "a": 3,
+    "exp": "El arco eléctrico es un salto o descarga a través del aire por diferencia de potencial entre dos electrodos."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Qué puede provocar un contacto eléctrico directo en el cuerpo?",
+    "opts": [
+     "Solo una pequeña quemadura en la piel",
+     "Fibrilación ventricular, paro respiratorio y tetanización muscular",
+     "Únicamente un mareo pasajero",
+     "Nada, si la persona está calzada"
+    ],
+    "a": 1,
+    "exp": "Puede producir fibrilación ventricular/paro cardíaco, asfixia/paro respiratorio y tetanización (contracción incontrolada de los músculos)."
+   },
+   {
+    "type": "quiz",
+    "img": "fireTriangle",
+    "q": "Para que se origine un incendio deben estar presentes 3 elementos. ¿Cuáles?",
+    "opts": [
+     "Combustible, comburente (oxígeno) y fuente de calor",
+     "Agua, aire y electricidad",
+     "Humo, calor y papel",
+     "Gas, luz y metal"
+    ],
+    "a": 0,
+    "exp": "Es el triángulo del fuego. Si se quita uno de los tres, el fuego no puede iniciarse."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Qué cuarto elemento es necesario para mantener o propagar el fuego?",
+    "opts": [
+     "La humedad",
+     "El viento",
+     "La presión atmosférica",
+     "La reacción en cadena"
+    ],
+    "a": 3,
+    "exp": "Con la reacción en cadena el triángulo pasa a ser un tetraedro del fuego."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Cuál de estas es una causa frecuente de incendio en una institución?",
+    "opts": [
+     "Tener las luces de emergencia encendidas",
+     "Usar el pasamanos",
+     "La falta de orden y limpieza",
+     "Señalizar las salidas"
+    ],
+    "a": 2,
+    "exp": "Otras causas: instalaciones eléctricas inadecuadas, cigarrillos, líquidos inflamables mal guardados, chispas de trabajos mecánicos y superficies calientes."
+   }
+  ]
+ },
+ {
+  "id": "m2",
+  "title": "Alerta",
+  "sub": "Tipos de evacuación y decisión",
+  "icon": "siren",
+  "color": "#ffe4e6",
+  "intro": "Suena la alarma. ¿Hay que evacuar? ¿Todo el hospital o un sector? Aprendé a clasificar la situación.",
+  "key": [
+   "La evacuación es el último recurso: se usa cuando ya no es posible refugiarse o defenderse en el lugar.",
+   "Debe ser rápida, ordenada, segura y planificada.",
+   "Por amplitud: total o parcial. Por previsibilidad: prevista o imprevista. Por desplazamiento: horizontal o vertical."
+  ],
+  "rounds": [
+   {
+    "type": "quiz",
+    "img": "alarm",
+    "q": "¿Qué es evacuar?",
+    "opts": [
+     "Desocupar un lugar de forma ordenada y planificada por razones de seguridad",
+     "Salir corriendo apenas suena una alarma",
+     "Esconderse en el baño hasta que llegue ayuda",
+     "Llamar a los bomberos y esperar en la sala"
+    ],
+    "a": 0,
+    "exp": "En un hospital incluye pacientes, familiares, visitantes y personal, que van hacia áreas seguras definidas antes."
+   },
+   {
+    "type": "quiz",
+    "q": "Una evacuación hospitalaria debe ser…",
+    "opts": [
+     "Lenta, para no asustar a nadie",
+     "Improvisada según cómo venga",
+     "Rápida, ordenada, segura y planificada",
+     "Decidida por el primer paciente que la pida"
+    ],
+    "a": 2,
+    "exp": "Las acciones deben estar definidas de antemano y a cargo de personal responsable de las brigadas."
+   },
+   {
+    "type": "quiz",
+    "q": "Hay humo solo en el servicio de Pediatría del 2.º piso y se desaloja ese servicio. ¿Qué evacuación es, por su amplitud?",
+    "opts": [
+     "Total",
+     "Parcial",
+     "Vertical",
+     "Prevista"
+    ],
+    "a": 1,
+    "exp": "Parcial: se desaloja una sección o servicio. Son mucho más frecuentes que las totales."
+   },
+   {
+    "type": "quiz",
+    "q": "Defensa Civil avisa que mañana el río desbordará y podría inundar la planta baja. ¿Qué tipo de evacuación es, por su previsibilidad?",
+    "opts": [
+     "Imprevista",
+     "Horizontal",
+     "Parcial",
+     "Prevista"
+    ],
+    "a": 3,
+    "exp": "Prevista: se conoce con cierto margen el momento del impacto (huracanes, algunas inundaciones)."
+   },
+   {
+    "type": "quiz",
+    "q": "Un terremoto sacude el edificio sin aviso. ¿Qué evacuación es?",
+    "opts": [
+     "Prevista",
+     "Imprevista",
+     "Horizontal",
+     "Programada"
+    ],
+    "a": 1,
+    "exp": "Imprevista: el impacto se presenta de forma súbita."
+   },
+   {
+    "type": "quiz",
+    "q": "Se trasladan pacientes del ala A al ala B del mismo piso, lejos del humo. ¿Qué evacuación es, por el desplazamiento?",
+    "opts": [
+     "Horizontal",
+     "Vertical",
+     "Total",
+     "Imprevista"
+    ],
+    "a": 0,
+    "exp": "Horizontal: desplazamiento dentro del mismo piso. Vertical: entre pisos, edificios o hacia el exterior."
+   },
+   {
+    "type": "order",
+    "q": "Ocurre un evento sin aviso previo y la amenaza es inminente. Ordená los pasos según el árbol de decisión.",
+    "items": [
+     "Evaluar la situación",
+     "Ordenar la evacuación inmediata",
+     "Determinar la secuencia",
+     "Ejecutar la evacuación"
+    ],
+    "exp": "Con aviso previo, en cambio, se decide si evacuar antes del evento o refugiarse en el lugar y reevaluar."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Cuándo se considera la evacuación de un hospital?",
+    "opts": [
+     "Ante cualquier corte de luz",
+     "Solo cuando lo pide la familia",
+     "Una vez por semana, por rutina",
+     "Como último recurso, cuando ya no es posible refugiarse o defenderse en el lugar"
+    ],
+    "a": 3,
+    "exp": "Trasladar pacientes tiene riesgos, sobre todo si tienen soporte vital; por eso se evacúa cuando el lugar ya no es seguro."
+   }
+  ]
+ },
+ {
+  "id": "m3",
+  "title": "Columna",
+  "sub": "Cómo actuar durante la evacuación",
+  "icon": "column",
+  "color": "#dbeafe",
+  "intro": "La orden de evacuar llegó. Ahora importa cómo se mueve todo el equipo.",
+  "key": [
+   "Mantener la calma: no correr, no gritar, no empujar.",
+   "Nunca usar ascensores ni montacargas.",
+   "No volver a la zona evacuada bajo ningún concepto.",
+   "Por escaleras: en fila india, por la derecha y tomándose del pasamanos."
+  ],
+  "rounds": [
+   {
+    "type": "order",
+    "q": "Suena la alarma en tu sector. Ordená lo que hay que hacer.",
+    "items": [
+     "Mantener la calma",
+     "Despejar los pasillos (sillas bajo los escritorios, cerrar cajones)",
+     "Formar una columna con la cabeza hacia la salida",
+     "Esperar la orden del brigadista",
+     "Bajar por la escalera en fila india, por la derecha",
+     "Llegar al punto de reunión y no regresar"
+    ],
+    "exp": "Si es posible, también conviene cerrar ventanas y puertas de los lugares que se abandonan."
+   },
+   {
+    "type": "quiz",
+    "q": "Estás en el 4.º piso y hay un incendio. Tu compañero propone bajar en ascensor “porque es más rápido”. ¿Qué hacés?",
+    "opts": [
+     "Usamos el ascensor, total es un solo piso",
+     "Usamos el montacargas",
+     "No: se usan las escaleras de emergencia, nunca ascensores ni montacargas",
+     "Esperamos el ascensor y vemos"
+    ],
+    "a": 2,
+    "exp": "En un incendio el ascensor puede detenerse y dejar a las personas atrapadas."
+   },
+   {
+    "type": "quiz",
+    "q": "Ya saliste y recordás que dejaste el celular en el office. ¿Qué hacés?",
+    "opts": [
+     "No regreso bajo ningún concepto",
+     "Vuelvo rápido a buscarlo",
+     "Le pido a otro que vaya",
+     "Vuelvo si veo poco humo"
+    ],
+    "a": 0,
+    "exp": "No hay que demorarse en recoger objetos personales ni volver a la zona evacuada: quizás no haya una segunda oportunidad."
+   },
+   {
+    "type": "quiz",
+    "q": "Durante la evacuación, ¿de quién acatás las órdenes?",
+    "opts": [
+     "De cualquier paciente",
+     "Del primero que grite",
+     "Únicamente del Guía de Sector",
+     "De nadie: cada uno sale como puede"
+    ],
+    "a": 2,
+    "exp": "El Guía de Sector regula la velocidad de la columna para que no se formen atascamientos."
+   },
+   {
+    "type": "quiz",
+    "q": "Un compañero tiene auriculares y no escuchó la alarma. ¿Qué hacés?",
+    "opts": [
+     "Nada, ya se va a dar cuenta",
+     "Le aviso y seguimos juntos con la columna",
+     "Le grito desde la escalera",
+     "Lo dejo, no hay tiempo"
+    ],
+    "a": 1,
+    "exp": "Si algún compañero no recibió la alarma, hay que avisarle sin demorarse."
+   },
+   {
+    "type": "quiz",
+    "img": "stairs",
+    "q": "¿Cómo se usa la escalera durante una evacuación?",
+    "opts": [
+     "Corriendo, de a dos escalones",
+     "Por el medio, empujando para avanzar",
+     "Sentados, deslizándose",
+     "En fila india, sin correr, por la mano derecha y tomándose del pasamanos"
+    ],
+    "a": 3,
+    "exp": "Así se evitan caídas y se deja lugar a brigadistas y bomberos."
+   },
+   {
+    "type": "quiz",
+    "q": "En los simulacros, ¿qué es más importante?",
+    "opts": [
+     "Ser los más rápidos",
+     "Priorizar el orden por sobre la velocidad",
+     "Terminar antes que otros hospitales",
+     "Hacerlo sin avisar al personal"
+    ],
+    "a": 1,
+    "exp": "Es la “regla de oro” del entrenamiento: una evacuación desordenada genera nuevos accidentes."
+   }
+  ]
+ },
+ {
+  "id": "m4",
+  "title": "Pacientes",
+  "sub": "Movilización y traslado",
+  "icon": "stretcher",
+  "color": "#ccfbf1",
+  "intro": "Cada paciente necesita un método distinto. Elegí bien cómo movilizarlo.",
+  "key": [
+   "Camas y camillas: solo para pacientes en decúbito supino o con soporte vital (pueden hacer falta hasta 6 personas).",
+   "Técnicas por levantamiento: más rápidas y fáciles. Por arrastre: más lentas y requieren más entrenamiento.",
+   "“Ambulatorio” no significa que salga solo: en escaleras puede necesitar ayuda."
+  ],
+  "rounds": [
+   {
+    "type": "quiz",
+    "case": {
+     "icon": "bed",
+     "name": "Cama 12 · UTI",
+     "text": "Paciente con asistencia respiratoria mecánica, conectado a varios equipos.",
+     "chip": "Soporte vital"
+    },
+    "q": "¿Cómo lo movilizás?",
+    "opts": [
+     {
+      "t": "En cama o camilla, con varias personas",
+      "i": "bed"
+     },
+     {
+      "t": "Caminando con ayuda",
+      "i": "walker"
+     },
+     {
+      "t": "Arrastre con manta",
+      "i": "blanket"
+     },
+     {
+      "t": "En silla de ruedas",
+      "i": "wheel"
+     }
+    ],
+    "a": 0,
+    "exp": "Camas y camillas se reservan para pacientes en decúbito supino o con soporte vital. Pueden hacer falta hasta 6 personas."
+   },
+   {
+    "type": "quiz",
+    "case": {
+     "icon": "walker",
+     "name": "Cama 5 · 5.º piso",
+     "text": "Señora de 82 años, ambulatoria, usa andador. Los ascensores están fuera de servicio.",
+     "chip": "Evacuación vertical"
+    },
+    "q": "¿Qué hacés?",
+    "opts": [
+     {
+      "t": "La acompaño por la escalera con asistencia",
+      "i": "stairsHelp"
+     },
+     {
+      "t": "Le indico la escalera y que baje sola",
+      "i": "walker"
+     },
+     {
+      "t": "Espero a que vuelva el ascensor",
+      "i": "person"
+     }
+    ],
+    "a": 0,
+    "exp": "Que un paciente sea ambulatorio no significa que pueda salir sin ayuda, sobre todo si debe bajar varios pisos por escalera."
+   },
+   {
+    "type": "quiz",
+    "case": {
+     "icon": "blanket",
+     "name": "Pasillo de Clínica Médica",
+     "text": "Paciente inconsciente en el piso del pasillo. Hay humo y no hay camillas libres. Hay que moverlo por el mismo piso.",
+     "chip": "Horizontal"
+    },
+    "q": "¿Qué técnica usás?",
+    "opts": [
+     {
+      "t": "Lo cargo a hombros y corro",
+      "i": "person"
+     },
+     {
+      "t": "Lo dejo y busco una camilla en otro piso",
+      "i": "bed"
+     },
+     {
+      "t": "Arrastre con manta o sábana",
+      "i": "blanket"
+     }
+    ],
+    "a": 2,
+    "exp": "El arrastre con manta o sábana es útil en desplazamientos horizontales."
+   },
+   {
+    "type": "quiz",
+    "case": {
+     "icon": "hands",
+     "name": "Guardia",
+     "text": "Adolescente liviano con un esguince de tobillo. Hay dos rescatadores disponibles."
+    },
+    "q": "¿Qué técnica conviene?",
+    "opts": [
+     {
+      "t": "Mano a mano, formando una silla",
+      "i": "hands"
+     },
+     {
+      "t": "Arrastre por las axilas",
+      "i": "blanket"
+     },
+     {
+      "t": "Cama con 6 personas",
+      "i": "bed"
+     }
+    ],
+    "a": 0,
+    "exp": "Es una técnica por levantamiento: rápida, sin excesivo esfuerzo y fácil de aplicar."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Qué técnicas son las más rápidas, requieren menos esfuerzo y son fáciles de aplicar?",
+    "opts": [
+     "Las técnicas por arrastre",
+     "Las de cama con ruedas",
+     "Las técnicas por levantamiento",
+     "Ninguna: todas son iguales"
+    ],
+    "a": 2,
+    "exp": "Las de arrastre son más lentas y requieren más esfuerzo y entrenamiento."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Dónde conviene guardar los equipos especiales para bajar pacientes por escaleras?",
+    "opts": [
+     "En un depósito central, bajo llave",
+     "En las áreas que más posibilidades tienen de usarlos",
+     "En la dirección del hospital",
+     "En la casa del jefe de mantenimiento"
+    ],
+    "a": 1,
+    "exp": "En una emergencia casi no hay tiempo para ir a buscar equipamiento a otros lugares."
+   },
+   {
+    "type": "quiz",
+    "q": "Para evitar lesiones al personal, ¿dónde conviene ubicar de antemano a los pacientes que necesitan camilla?",
+    "opts": [
+     "En el último piso, lejos del ruido",
+     "En cualquier sala libre",
+     "Junto a los ascensores",
+     "Cerca de los puntos de acceso a los transportes de evacuación"
+    ],
+    "a": 3,
+    "exp": "Así el traslado hasta la ambulancia, el micro o el helicóptero es más corto y seguro."
+   }
+  ]
+ },
+ {
+  "id": "m5",
+  "title": "Ruta",
+  "sub": "Rutas de evacuación y zona segura",
+  "icon": "route",
+  "color": "#dcfce7",
+  "intro": "Hay fuego en el pasillo principal. Encontrá la ruta alterna hasta la escalera segura.",
+  "key": [
+   "Ruta principal: la más ancha, corta y menos vulnerable; se usa primero.",
+   "Ruta alterna: se usa si la principal está bloqueada o es insegura.",
+   "Zona de seguridad: áreas amplias y seguras elegidas con anterioridad."
+  ],
+  "rounds": [
+   {
+    "type": "quiz",
+    "q": "¿Qué es una ruta de evacuación?",
+    "opts": [
+     "Cualquier pasillo que esté cerca",
+     "Corredores, puertas, escaleras y áreas identificadas antes como seguras para escapar del riesgo",
+     "El camino que elige cada persona en el momento",
+     "El ascensor principal"
+    ],
+    "a": 1,
+    "exp": "Pueden ser principales o alternas."
+   },
+   {
+    "type": "route",
+    "q": "Llevá a la enfermera (🔴) desde la sala hasta una salida segura. Tocá las casillas celestes o usá las flechas.",
+    "exp": "La ruta principal estaba bloqueada por el fuego: usaste la ruta alterna. Nunca el ascensor.",
+    "map": [
+     "###########",
+     "#S....#FFX#",
+     "####.A#.###",
+     "#....#....#",
+     "#.##...##.#",
+     "#.#..#..#E#",
+     "###########"
+    ]
+   },
+   {
+    "type": "quiz",
+    "q": "¿Cuándo se usa una ruta alterna?",
+    "opts": [
+     "Cuando la ruta principal está bloqueada o es insegura",
+     "Siempre, por las dudas",
+     "Solo si lo pide un paciente",
+     "Nunca: solo existe la principal"
+    ],
+    "a": 0,
+    "exp": "Las rutas alternas son las que aparecen como más adecuadas y seguras cuando las principales no se pueden usar."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Qué es la zona de seguridad?",
+    "opts": [
+     "El estacionamiento de ambulancias, siempre",
+     "El lugar que cada uno elige al salir",
+     "La terraza del hospital",
+     "Áreas amplias y seguras elegidas con anterioridad para recibir a quienes evacuaron"
+    ],
+    "a": 3,
+    "exp": "Se definen antes de la emergencia: en el mismo piso, pisos adyacentes o el exterior."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Cuál es una medida de protección activa?",
+    "opts": [
+     "Dejar cajas en el pasillo para usarlas después",
+     "Trabar las puertas de emergencia",
+     "Mantener las zonas de paso y salidas libres de obstáculos",
+     "Usar los pasillos como depósito"
+    ],
+    "a": 2,
+    "exp": "No hay que obstruir pasillos, escaleras, puertas ni salidas de emergencia."
+   }
+  ]
+ },
+ {
+  "id": "m6",
+  "title": "Mando",
+  "sub": "Roles, rastreo y comunicación",
+  "icon": "badge",
+  "color": "#e0e7ff",
+  "intro": "Toda evacuación tiene una cadena de mando. Conocé quién es quién y cómo no perder a ningún paciente.",
+  "key": [
+   "Coordinador General de la Emergencia: brazalete rojo. Guía de Sector: chaleco naranja.",
+   "Rastreo del paciente: salida de la unidad → zona de reunión → destino.",
+   "La historia clínica acompaña al paciente.",
+   "Las líneas fijas colapsan: radios, SMS y redes son más resistentes."
+  ],
+  "rounds": [
+   {
+    "type": "quiz",
+    "q": "¿Cómo se identifica al Coordinador General de la Emergencia?",
+    "opts": [
+     "Con brazalete rojo",
+     "Con chaleco naranja",
+     "Con casco blanco",
+     "Con guardapolvo verde"
+    ],
+    "a": 0,
+    "exp": "Toma las decisiones una vez detectada la emergencia y decide la evacuación parcial o total junto a la Jefatura Médica."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Y al Guía de Sector?",
+    "opts": [
+     "Con brazalete rojo",
+     "Con gorra azul",
+     "Con chaleco naranja",
+     "No usa identificación"
+    ],
+    "a": 2,
+    "exp": "Conduce al personal, visitas y pacientes ambulatorios hasta el punto de reunión."
+   },
+   {
+    "type": "quiz",
+    "q": "Antes de dejar el sector, ¿qué revisa el Guía de Sector?",
+    "opts": [
+     "Solo la sala de enfermería",
+     "Baños, salas, oficinas y office, para asegurar que no quede nadie",
+     "Nada: sale primero para abrir la puerta",
+     "Solo las ventanas"
+    ],
+    "a": 1,
+    "exp": "También regula la velocidad de la columna para evitar atascamientos en pasillos y escaleras."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Quién decide los cortes de gas y electricidad?",
+    "opts": [
+     "Cualquier enfermero",
+     "Los familiares",
+     "El paciente más cercano al tablero",
+     "El Coordinador de la Brigada, junto al personal de mantenimiento"
+    ],
+    "a": 3,
+    "exp": "Los cortes de suministro se hacen según el plan, para no generar nuevos riesgos."
+   },
+   {
+    "type": "order",
+    "q": "Ordená los puntos de rastreo del paciente evacuado.",
+    "items": [
+     "Salida de la unidad (registro inicial)",
+     "Llegada y salida de la zona de reunión",
+     "Llegada confirmada a la institución receptora"
+    ],
+    "exp": "Hay que saber en todo momento dónde está cada paciente."
+   },
+   {
+    "type": "quiz",
+    "q": "¿Qué pasa con la historia clínica cuando se evacúa a un paciente?",
+    "opts": [
+     "Se queda en el hospital, bajo llave",
+     "Debe acompañar al paciente; si no hay copia, se envía el original",
+     "Se tira para no perder tiempo",
+     "La lleva la familia a su casa"
+    ],
+    "a": 1,
+    "exp": "Evacuar sin historia clínica obliga al centro receptor a reconstruir los antecedentes desde cero."
+   },
+   {
+    "type": "quiz",
+    "q": "Las etiquetas de colores para identificar a pacientes críticos se pegan…",
+    "opts": [
+     "En los pacientes",
+     "En la historia clínica",
+     "En la puerta de la habitación",
+     "En la camilla vacía"
+    ],
+    "a": 0,
+    "exp": "Se pegan en el paciente, no en la historia clínica, para que la identificación viaje con él."
+   },
+   {
+    "type": "quiz",
+    "img": "radio",
+    "q": "Las líneas de teléfono fijo colapsan durante el desastre. ¿Qué es más resistente?",
+    "opts": [
+     "Esperar a que vuelva la línea",
+     "Mandar una carta",
+     "Gritar por la ventana",
+     "Radios, SMS y redes sociales"
+    ],
+    "a": 3,
+    "exp": "Los mensajes de texto y las redes suelen funcionar cuando las llamadas de voz no. Conviene entrenar al personal para usarlos."
+   },
+   {
+    "type": "quiz",
+    "q": "Según la Ley 1346/04 de CABA, ¿cada cuánto deben hacerse simulacros?",
+    "opts": [
+     "Una vez cada 5 años",
+     "Solo cuando hay un incendio",
+     "Al menos dos veces al año",
+     "Nunca, son opcionales"
+    ],
+    "a": 2,
+    "exp": "La norma también exige un registro actualizado de las personas con discapacidad o imposibilitadas."
+   }
+  ]
+ }
 ];
 
 const RANKS = [
@@ -418,7 +1028,7 @@ function caseHTML(c){
 }
 
 function renderQuiz(rd){
-  const order = shuffle(rd.opts.map((o,idx)=>idx));
+  const order = rd.opts.map((o,idx)=>idx); // orden fijo: coincide con el banco de preguntas
   $app.innerHTML = hud() + `<div class="timer"><i></i></div>
   <section class="card round fade">
     ${rd.img?`<div class="illu">${SVG[rd.img]}</div>`:''}
@@ -426,8 +1036,8 @@ function renderQuiz(rd){
     <div class="q">${esc(rd.q)}</div>
     <div class="opts" id="opts">
       ${order.map((idx,k)=>{ const o=rd.opts[idx]; const t=typeof o==='string'?o:o.t;
-        const badge = typeof o==='object' && o.i ? SVG[o.i] : String.fromCharCode(65+k);
-        return `<button class="opt" data-idx="${idx}"><span class="k">${badge}</span><span>${esc(t)}</span></button>`; }).join('')}
+        const ico = typeof o==='object' && o.i ? `<span class="oi">${SVG[o.i]}</span>` : '';
+        return `<button class="opt" data-idx="${idx}"><span class="k">${String.fromCharCode(65+k)}</span>${ico}<span>${esc(t)}</span></button>`; }).join('')}
     </div>
     <div id="fb"></div>
   </section>`;
